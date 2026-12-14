@@ -1,6 +1,6 @@
 ﻿using GorillaLocomotion;
 using HarmonyLib;
-using ThatOneGillaReduxMenu;
+using MasaGilla;
 using UnityEngine;
 
 namespace MasaGilla.Patches

@@ -2,7 +2,7 @@
 using MasaGilla;
 using UnityEngine;
 
-namespace ThatOneGillaReduxMenu
+namespace MasaGilla
 {
     [BepInPlugin(PluginInfo.GUID, PluginInfo.Name, PluginInfo.Version)]
     public class Plugin : BaseUnityPlugin

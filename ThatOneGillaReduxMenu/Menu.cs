@@ -6,7 +6,6 @@ using Random = UnityEngine.Random;
 using Fusion;
 using GorillaLocomotion;
 using UnityEngine;
-using ThatOneGillaReduxMenu;
 
 namespace MasaGilla
 {
@@ -60,12 +59,16 @@ namespace MasaGilla
             CreateButton("Spam Selected Item");
             CreateButton("Random Item Spam");
             CreateButton("Create Black Hole");
-            CreateButton("Crystal Spam");
 
             GUILayout.Label("Progression"); // i guess thats what you call it
             CreateButton("Max Level");
             CreateButton("Level Spaz");
             CreateButton("Max Bolts");
+
+            GUILayout.Label("Morph");
+            CreateButton("Change Selected Monster", MonsterCatalog.Get().monsters[SelectedMonster].name);
+            CreateButton("Become Selected Monster");
+            CreateButton("Become Gilla");
 
             GUILayout.EndScrollView();
         }
@@ -82,6 +85,7 @@ namespace MasaGilla
         }
 
         private int SelectedItem = 0;
+        private int SelectedMonster = 0;
 
         void Update()
         {
@@ -137,6 +141,22 @@ namespace MasaGilla
 
                 GillaItemDirector.Instance.kinds[index].prefab.TryGetComponent<NetworkObject>(out NetworkObject component);
                 NetworkRunner.Instances[0].Spawn(component, Player.Instance.transform.position + Player.Instance.transform.up, Quaternion.identity);
+            }
+            if (EnabledMods.Contains("Become Gilla"))
+            {
+                MonsterPlayer.Local.Become(0);
+                EnabledMods.Remove("Become Gilla");
+            }
+            if (EnabledMods.Contains("Change Selected Monster"))
+            {
+                SelectedMonster++;
+                if (SelectedMonster >= MonsterCatalog.Get().monsters.Length) SelectedMonster = 0;
+                EnabledMods.Remove("Change Selected Monster");
+            }
+            if (EnabledMods.Contains("Become Selected Monster"))
+            {
+                MonsterPlayer.Local.Become(SelectedMonster);
+                EnabledMods.Remove("Become Selected Monster");
             }
 
         }

@@ -1,4 +1,4 @@
-﻿namespace ThatOneGillaReduxMenu
+﻿namespace MasaGilla
 {
     class PluginInfo
     {

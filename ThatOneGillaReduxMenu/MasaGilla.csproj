@@ -458,7 +458,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Menu.cs" />
-    <Compile Include="Patches\CosmeticsPatch.cs" />
     <Compile Include="Patches\SetupPatch.cs" />
     <Compile Include="Patches\UnbannerPatch.cs" />
     <Compile Include="Plugin.cs" />
