@@ -1,16 +1,16 @@
 ﻿using BepInEx;
 using MasaGilla;
 using UnityEngine;
+using ConeLoader;
 
 namespace MasaGilla
 {
-    [BepInPlugin(PluginInfo.GUID, PluginInfo.Name, PluginInfo.Version)]
-    public class Plugin : BaseUnityPlugin
+    [ConeMod(PluginInfo.GUID, PluginInfo.Name, PluginInfo.Version)]
+    public class Plugin : ConeModBase
     {
         public static Menu MenuInstance;
-        void Awake()
+        public override void OnInitialize()
         {
-            GameObject.DontDestroyOnLoad(this);
             new HarmonyLib.Harmony(PluginInfo.GUID).PatchAll();
         }
     }

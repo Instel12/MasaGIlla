@@ -59,6 +59,7 @@ namespace MasaGilla
             CreateButton("Spam Selected Item");
             CreateButton("Random Item Spam");
             CreateButton("Create Black Hole");
+            CreateButton("Crystal Spam");
 
             GUILayout.Label("Progression"); // i guess thats what you call it
             CreateButton("Max Level");
